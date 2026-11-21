@@ -1,21 +1,28 @@
-<svg width="30" height="83" viewBox="12 -1 30 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="58" height="88" viewBox="-2 -1 58 88" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<clipPath id="whistle-8-clip-tube"><path d="M19.0877 32.2807H34.807V76.6316C34.807 78.3158 19.0877 78.3158 19.0877 76.6316V32.2807Z"/></clipPath>
+<clipPath id="whistle-8-clip-base"><path d="M26.9474 85.6141C42.4505 85.6141 55.0175 82.0954 55.0175 77.7545C55.0175 73.4136 42.4505 69.8949 26.9474 69.8949C11.4442 69.8949 -1.1228 73.4136 -1.1228 77.7545C-1.1228 82.0954 11.4442 85.6141 26.9474 85.6141Z"/></clipPath>
+<clipPath id="whistle-8-clip-tube"><path d="M19.0877 32.2807H34.807V76.6316C34.807 80.0001 19.0877 80.0001 19.0877 76.6316V32.2807Z"/></clipPath>
 <clipPath id="whistle-8-clip-mouthpiece"><path d="M23.5789 0H30.3158C31.4386 0 32 1.12281 32.1123 2.24561L34.807 22.4561V32.5614C34.807 34.807 19.0877 34.807 19.0877 32.5614V22.4561L21.7824 2.24561C21.8947 1.12281 22.4561 0 23.5789 0Z"/></clipPath>
+<clipPath id="whistle-8-clip-tube-right" clip-path="url(#whistle-8-clip-tube)"><rect x="26.9474" y="30.2807" width="9.8597" height="51.7194"/></clipPath>
+<clipPath id="whistle-8-clip-tube-band" clip-path="url(#whistle-8-clip-tube-right)"><path clip-rule="evenodd" d="M19.0877 32.2807H34.807V76.6316C34.807 80.0001 19.0877 80.0001 19.0877 76.6316V32.2807ZM24.3275 32.2807H29.5672V76.6316C29.5672 80.0001 24.3275 80.0001 24.3275 76.6316V32.2807Z"/></clipPath>
+<clipPath id="whistle-8-clip-mouthpiece-right" clip-path="url(#whistle-8-clip-mouthpiece)"><rect x="26.9474" y="-2" width="9.8597" height="38.807"/></clipPath>
+<clipPath id="whistle-8-clip-mouthpiece-band" clip-path="url(#whistle-8-clip-mouthpiece-right)"><path clip-rule="evenodd" d="M23.5789 0H30.3158C31.4386 0 32 1.12281 32.1123 2.24561L34.807 22.4561V32.5614C34.807 34.807 19.0877 34.807 19.0877 32.5614V22.4561L21.7824 2.24561C21.8947 1.12281 22.4561 0 23.5789 0ZM25.2631 0H28.6316C29.193 0 29.4737 1.1228 29.5298 2.2456L30.8772 22.4561V32.5614C30.8772 34.807 23.0175 34.807 23.0175 32.5614V22.4561L24.3649 2.2456C24.421 1.1228 24.7017 0 25.2631 0Z"/></clipPath>
 </defs>
 <g data-part="base">
-<g data-layer="fill"><path d="M26.9474 81.1228C34.6987 81.1228 40.9825 79.3634 40.9825 77.193C40.9825 75.0226 34.6987 73.2632 26.9474 73.2632C19.196 73.2632 12.9123 75.0226 12.9123 77.193C12.9123 79.3634 19.196 81.1228 26.9474 81.1228Z" fill="#F0223E"/></g>
-<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M26.9474 81.1228C34.6987 81.1228 40.9825 79.3634 40.9825 77.193C40.9825 75.0226 34.6987 73.2632 26.9474 73.2632C19.196 73.2632 12.9123 75.0226 12.9123 77.193C12.9123 79.3634 19.196 81.1228 26.9474 81.1228Z"/></g>
+<g data-layer="fill"><path d="M26.9474 85.6141C42.4505 85.6141 55.0175 82.0954 55.0175 77.7545C55.0175 73.4136 42.4505 69.8949 26.9474 69.8949C11.4442 69.8949 -1.1228 73.4136 -1.1228 77.7545C-1.1228 82.0954 11.4442 85.6141 26.9474 85.6141Z" fill="#F0223E"/></g>
+<g data-layer="shade"><path clip-path="url(#whistle-8-clip-base)" d="M26.9474 74.1052L57.0175 77.1697L57.0175 82.2225L26.9474 79.158Z" fill="#B81E35"/></g>
+<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M26.9474 85.6141C42.4505 85.6141 55.0175 82.0954 55.0175 77.7545C55.0175 73.4136 42.4505 69.8949 26.9474 69.8949C11.4442 69.8949 -1.1228 73.4136 -1.1228 77.7545C-1.1228 82.0954 11.4442 85.6141 26.9474 85.6141Z"/></g>
 </g>
 <g data-part="tube">
-<g data-layer="fill"><path d="M19.0877 32.2807H34.807V76.6316C34.807 78.3158 19.0877 78.3158 19.0877 76.6316V32.2807Z" fill="#F0223E"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-8-clip-tube)" x="29.5672" y="31" width="7" height="51" fill="#B81E35"/></g>
-<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19.0877 32.2807H34.807V76.6316C34.807 78.3158 19.0877 78.3158 19.0877 76.6316V32.2807Z"/></g>
+<g data-layer="fill"><path d="M19.0877 32.2807H34.807V76.6316C34.807 80.0001 19.0877 80.0001 19.0877 76.6316V32.2807Z" fill="#F0223E"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-8-clip-tube-band)" x="18.0877" y="31.2807" width="17.7193" height="49.7194" fill="#B81E35"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-8-clip-tube-band)" d="M19.0877 32.2807H34.807V76.6316C34.807 80.0001 19.0877 80.0001 19.0877 76.6316V32.2807Z" stroke="#F0223E" stroke-width="1.9" stroke-linejoin="round"/></g>
+<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M19.0877 32.2807H34.807V76.6316C34.807 80.0001 19.0877 80.0001 19.0877 76.6316V32.2807Z"/></g>
 </g>
 <g data-part="mouthpiece">
 <g data-layer="fill"><path d="M23.5789 0H30.3158C31.4386 0 32 1.12281 32.1123 2.24561L34.807 22.4561V32.5614C34.807 34.807 19.0877 34.807 19.0877 32.5614V22.4561L21.7824 2.24561C21.8947 1.12281 22.4561 0 23.5789 0Z" fill="#E4E8EC"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-8-clip-mouthpiece)" x="30.8772" y="-1" width="5" height="37" fill="#ADB6C0"/></g>
-<g data-layer="highlight"><path clip-path="url(#whistle-8-clip-mouthpiece)" d="M23.1526 3.6351L20.5526 22.8351V29.9351" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-8-clip-mouthpiece-band)" x="18.0877" y="-1" width="17.7193" height="36.807" fill="#ADB6C0"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-8-clip-mouthpiece-band)" d="M23.5789 0H30.3158C31.4386 0 32 1.12281 32.1123 2.24561L34.807 22.4561V32.5614C34.807 34.807 19.0877 34.807 19.0877 32.5614V22.4561L21.7824 2.24561C21.8947 1.12281 22.4561 0 23.5789 0Z" stroke="#E4E8EC" stroke-width="1.9" stroke-linejoin="round"/><path clip-path="url(#whistle-8-clip-mouthpiece)" d="M23.1526 3.6351L20.5526 22.8351V29.9351" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
 <g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M23.5789 0H30.3158C31.4386 0 32 1.12281 32.1123 2.24561L34.807 22.4561V32.5614C34.807 34.807 19.0877 34.807 19.0877 32.5614V22.4561L21.7824 2.24561C21.8947 1.12281 22.4561 0 23.5789 0Z"/></g>
 </g>
 <g data-part="window">

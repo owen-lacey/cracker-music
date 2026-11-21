@@ -1,21 +1,28 @@
 <svg width="58" height="130" viewBox="25 17 58 130" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<clipPath id="whistle-1-clip-tube"><path d="M46.0351 48.2807H61.7544V136.982C61.7544 140.351 46.0351 140.351 46.0351 136.982V48.2807Z"/></clipPath>
+<clipPath id="whistle-1-clip-base"><path d="M53.8948 145.9645C69.3979 145.9645 81.965 142.4458 81.965 138.1049C81.965 133.764 69.3979 130.2453 53.8948 130.2453C38.3916 130.2453 25.8246 133.764 25.8246 138.1049C25.8246 142.4458 38.3916 145.9645 53.8948 145.9645Z"/></clipPath>
+<clipPath id="whistle-1-clip-tube"><path d="M46.0351 48.2807H61.7544V136.982C61.7544 140.3505 46.0351 140.3505 46.0351 136.982V48.2807Z"/></clipPath>
 <clipPath id="whistle-1-clip-mouthpiece"><path d="M50.5263 17.9649H57.2632C58.386 17.9649 58.9474 19.0877 59.0597 20.2105L61.7544 40.4211V50.5263C61.7544 52.7719 46.0351 52.7719 46.0351 50.5263V40.4211L48.7298 20.2105C48.8421 19.0877 49.4035 17.9649 50.5263 17.9649Z"/></clipPath>
+<clipPath id="whistle-1-clip-tube-right" clip-path="url(#whistle-1-clip-tube)"><rect x="53.8948" y="46.2807" width="9.8596" height="96.0698"/></clipPath>
+<clipPath id="whistle-1-clip-tube-band" clip-path="url(#whistle-1-clip-tube-right)"><path clip-rule="evenodd" d="M46.0351 48.2807H61.7544V136.982C61.7544 140.3505 46.0351 140.3505 46.0351 136.982V48.2807ZM51.2749 48.2807H56.5146V136.982C56.5146 140.3505 51.2749 140.3505 51.2749 136.982V48.2807Z"/></clipPath>
+<clipPath id="whistle-1-clip-mouthpiece-right" clip-path="url(#whistle-1-clip-mouthpiece)"><rect x="53.8948" y="15.9649" width="9.8596" height="38.807"/></clipPath>
+<clipPath id="whistle-1-clip-mouthpiece-band" clip-path="url(#whistle-1-clip-mouthpiece-right)"><path clip-rule="evenodd" d="M50.5263 17.9649H57.2632C58.386 17.9649 58.9474 19.0877 59.0597 20.2105L61.7544 40.4211V50.5263C61.7544 52.7719 46.0351 52.7719 46.0351 50.5263V40.4211L48.7298 20.2105C48.8421 19.0877 49.4035 17.9649 50.5263 17.9649ZM52.2105 17.9649H55.579C56.1404 17.9649 56.4211 19.0877 56.4772 20.2105L57.8246 40.4211V50.5263C57.8246 52.7719 49.9649 52.7719 49.9649 50.5263V40.4211L51.3123 20.2105C51.3684 19.0877 51.6491 17.9649 52.2105 17.9649Z"/></clipPath>
 </defs>
 <g data-part="base">
-<g data-layer="fill"><path d="M53.8947 145.965C69.3975 145.965 81.9649 142.446 81.9649 138.105C81.9649 133.764 69.3975 130.246 53.8947 130.246C38.392 130.246 25.8246 133.764 25.8246 138.105C25.8246 142.446 38.392 145.965 53.8947 145.965Z" fill="#F0223E"/></g>
-<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M53.8947 145.965C69.3975 145.965 81.9649 142.446 81.9649 138.105C81.9649 133.764 69.3975 130.246 53.8947 130.246C38.392 130.246 25.8246 133.764 25.8246 138.105C25.8246 142.446 38.392 145.965 53.8947 145.965Z"/></g>
+<g data-layer="fill"><path d="M53.8948 145.9645C69.3979 145.9645 81.965 142.4458 81.965 138.1049C81.965 133.764 69.3979 130.2453 53.8948 130.2453C38.3916 130.2453 25.8246 133.764 25.8246 138.1049C25.8246 142.4458 38.3916 145.9645 53.8948 145.9645Z" fill="#F0223E"/></g>
+<g data-layer="shade"><path clip-path="url(#whistle-1-clip-base)" d="M53.8948 134.4556L83.965 137.5201L83.965 142.5729L53.8948 139.5084Z" fill="#B81E35"/></g>
+<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M53.8948 145.9645C69.3979 145.9645 81.965 142.4458 81.965 138.1049C81.965 133.764 69.3979 130.2453 53.8948 130.2453C38.3916 130.2453 25.8246 133.764 25.8246 138.1049C25.8246 142.4458 38.3916 145.9645 53.8948 145.9645Z"/></g>
 </g>
 <g data-part="tube">
-<g data-layer="fill"><path d="M46.0351 48.2807H61.7544V136.982C61.7544 140.351 46.0351 140.351 46.0351 136.982V48.2807Z" fill="#F0223E"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-1-clip-tube)" x="56.5146" y="47" width="7" height="94" fill="#B81E35"/></g>
-<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M46.0351 48.2807H61.7544V136.982C61.7544 140.351 46.0351 140.351 46.0351 136.982V48.2807Z"/></g>
+<g data-layer="fill"><path d="M46.0351 48.2807H61.7544V136.982C61.7544 140.3505 46.0351 140.3505 46.0351 136.982V48.2807Z" fill="#F0223E"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-1-clip-tube-band)" x="45.0351" y="47.2807" width="17.7193" height="94.0698" fill="#B81E35"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-1-clip-tube-band)" d="M46.0351 48.2807H61.7544V136.982C61.7544 140.3505 46.0351 140.3505 46.0351 136.982V48.2807Z" stroke="#F0223E" stroke-width="1.9" stroke-linejoin="round"/></g>
+<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M46.0351 48.2807H61.7544V136.982C61.7544 140.3505 46.0351 140.3505 46.0351 136.982V48.2807Z"/></g>
 </g>
 <g data-part="mouthpiece">
 <g data-layer="fill"><path d="M50.5263 17.9649H57.2632C58.386 17.9649 58.9474 19.0877 59.0597 20.2105L61.7544 40.4211V50.5263C61.7544 52.7719 46.0351 52.7719 46.0351 50.5263V40.4211L48.7298 20.2105C48.8421 19.0877 49.4035 17.9649 50.5263 17.9649Z" fill="#E4E8EC"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-1-clip-mouthpiece)" x="57.8246" y="17" width="5" height="37" fill="#ADB6C0"/></g>
-<g data-layer="highlight"><path clip-path="url(#whistle-1-clip-mouthpiece)" d="M50.1 21.6L47.5 40.8V47.9" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-1-clip-mouthpiece-band)" x="45.0351" y="16.9649" width="17.7193" height="36.807" fill="#ADB6C0"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-1-clip-mouthpiece-band)" d="M50.5263 17.9649H57.2632C58.386 17.9649 58.9474 19.0877 59.0597 20.2105L61.7544 40.4211V50.5263C61.7544 52.7719 46.0351 52.7719 46.0351 50.5263V40.4211L48.7298 20.2105C48.8421 19.0877 49.4035 17.9649 50.5263 17.9649Z" stroke="#E4E8EC" stroke-width="1.9" stroke-linejoin="round"/><path clip-path="url(#whistle-1-clip-mouthpiece)" d="M50.1 21.6L47.5 40.8V47.9" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
 <g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M50.5263 17.9649H57.2632C58.386 17.9649 58.9474 19.0877 59.0597 20.2105L61.7544 40.4211V50.5263C61.7544 52.7719 46.0351 52.7719 46.0351 50.5263V40.4211L48.7298 20.2105C48.8421 19.0877 49.4035 17.9649 50.5263 17.9649Z"/></g>
 </g>
 <g data-part="window">

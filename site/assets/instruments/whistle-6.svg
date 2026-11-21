@@ -1,21 +1,28 @@
-<svg width="35" height="92" viewBox="15 -1 35 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="58" height="96" viewBox="3 -1 58 96" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<clipPath id="whistle-6-clip-tube"><path d="M24.1864 31.9089H39.9057V84.6513C39.9057 86.6542 24.1864 86.6542 24.1864 84.6513V31.9089Z"/></clipPath>
+<clipPath id="whistle-6-clip-base"><path d="M32.0461 93.6338C47.5492 93.6338 60.1163 90.1151 60.1163 85.7742C60.1163 81.4333 47.5492 77.9146 32.0461 77.9146C16.5429 77.9146 3.9759 81.4333 3.9759 85.7742C3.9759 90.1151 16.5429 93.6338 32.0461 93.6338Z"/></clipPath>
+<clipPath id="whistle-6-clip-tube"><path d="M24.1864 31.9089H39.9057V84.6513C39.9057 88.0198 24.1864 88.0198 24.1864 84.6513V31.9089Z"/></clipPath>
 <clipPath id="whistle-6-clip-mouthpiece"><path d="M28.6776 0H35.4144C36.5372 0 37.0986 1.12281 37.2109 2.24561L39.9057 22.4561V32.5614C39.9057 34.807 24.1864 34.807 24.1864 32.5614V22.4561L26.8811 2.24561C26.9934 1.12281 27.5548 0 28.6776 0Z"/></clipPath>
+<clipPath id="whistle-6-clip-tube-right" clip-path="url(#whistle-6-clip-tube)"><rect x="32.0461" y="29.9089" width="9.8597" height="60.1109"/></clipPath>
+<clipPath id="whistle-6-clip-tube-band" clip-path="url(#whistle-6-clip-tube-right)"><path clip-rule="evenodd" d="M24.1864 31.9089H39.9057V84.6513C39.9057 88.0198 24.1864 88.0198 24.1864 84.6513V31.9089ZM29.4262 31.9089H34.6659V84.6513C34.6659 88.0198 29.4262 88.0198 29.4262 84.6513V31.9089Z"/></clipPath>
+<clipPath id="whistle-6-clip-mouthpiece-right" clip-path="url(#whistle-6-clip-mouthpiece)"><rect x="32.0461" y="-2" width="9.8597" height="38.807"/></clipPath>
+<clipPath id="whistle-6-clip-mouthpiece-band" clip-path="url(#whistle-6-clip-mouthpiece-right)"><path clip-rule="evenodd" d="M28.6776 0H35.4144C36.5372 0 37.0986 1.12281 37.2109 2.24561L39.9057 22.4561V32.5614C39.9057 34.807 24.1864 34.807 24.1864 32.5614V22.4561L26.8811 2.24561C26.9934 1.12281 27.5548 0 28.6776 0ZM30.3618 0H33.7302C34.2916 0 34.5723 1.1228 34.6285 2.2456L35.9759 22.4561V32.5614C35.9759 34.807 28.1162 34.807 28.1162 32.5614V22.4561L29.4636 2.2456C29.5197 1.1228 29.8004 0 30.3618 0Z"/></clipPath>
 </defs>
 <g data-part="base">
-<g data-layer="fill"><path d="M32.046 89.9923C41.264 89.9923 48.7366 87.9 48.7366 85.3189C48.7366 82.7379 41.264 80.6456 32.046 80.6456C22.828 80.6456 15.3554 82.7379 15.3554 85.3189C15.3554 87.9 22.828 89.9923 32.046 89.9923Z" fill="#F0223E"/></g>
-<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M32.046 89.9923C41.264 89.9923 48.7366 87.9 48.7366 85.3189C48.7366 82.7379 41.264 80.6456 32.046 80.6456C22.828 80.6456 15.3554 82.7379 15.3554 85.3189C15.3554 87.9 22.828 89.9923 32.046 89.9923Z"/></g>
+<g data-layer="fill"><path d="M32.0461 93.6338C47.5492 93.6338 60.1163 90.1151 60.1163 85.7742C60.1163 81.4333 47.5492 77.9146 32.0461 77.9146C16.5429 77.9146 3.9759 81.4333 3.9759 85.7742C3.9759 90.1151 16.5429 93.6338 32.0461 93.6338Z" fill="#F0223E"/></g>
+<g data-layer="shade"><path clip-path="url(#whistle-6-clip-base)" d="M32.0461 82.1249L62.1163 85.1894L62.1163 90.2422L32.0461 87.1777Z" fill="#B81E35"/></g>
+<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M32.0461 93.6338C47.5492 93.6338 60.1163 90.1151 60.1163 85.7742C60.1163 81.4333 47.5492 77.9146 32.0461 77.9146C16.5429 77.9146 3.9759 81.4333 3.9759 85.7742C3.9759 90.1151 16.5429 93.6338 32.0461 93.6338Z"/></g>
 </g>
 <g data-part="tube">
-<g data-layer="fill"><path d="M24.1864 31.9089H39.9057V84.6513C39.9057 86.6542 24.1864 86.6542 24.1864 84.6513V31.9089Z" fill="#F0223E"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-6-clip-tube)" x="34.6659" y="30.5" width="7" height="59" fill="#B81E35"/></g>
-<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M24.1864 31.9089H39.9057V84.6513C39.9057 86.6542 24.1864 86.6542 24.1864 84.6513V31.9089Z"/></g>
+<g data-layer="fill"><path d="M24.1864 31.9089H39.9057V84.6513C39.9057 88.0198 24.1864 88.0198 24.1864 84.6513V31.9089Z" fill="#F0223E"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-6-clip-tube-band)" x="23.1864" y="30.9089" width="17.7193" height="58.1109" fill="#B81E35"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-6-clip-tube-band)" d="M24.1864 31.9089H39.9057V84.6513C39.9057 88.0198 24.1864 88.0198 24.1864 84.6513V31.9089Z" stroke="#F0223E" stroke-width="1.9" stroke-linejoin="round"/></g>
+<g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M24.1864 31.9089H39.9057V84.6513C39.9057 88.0198 24.1864 88.0198 24.1864 84.6513V31.9089Z"/></g>
 </g>
 <g data-part="mouthpiece">
 <g data-layer="fill"><path d="M28.6776 0H35.4144C36.5372 0 37.0986 1.12281 37.2109 2.24561L39.9057 22.4561V32.5614C39.9057 34.807 24.1864 34.807 24.1864 32.5614V22.4561L26.8811 2.24561C26.9934 1.12281 27.5548 0 28.6776 0Z" fill="#E4E8EC"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-6-clip-mouthpiece)" x="35.9759" y="-1" width="5" height="37" fill="#ADB6C0"/></g>
-<g data-layer="highlight"><path clip-path="url(#whistle-6-clip-mouthpiece)" d="M28.2513 3.6351L25.6513 22.8351V29.9351" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-6-clip-mouthpiece-band)" x="23.1864" y="-1" width="17.7193" height="36.807" fill="#ADB6C0"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-6-clip-mouthpiece-band)" d="M28.6776 0H35.4144C36.5372 0 37.0986 1.12281 37.2109 2.24561L39.9057 22.4561V32.5614C39.9057 34.807 24.1864 34.807 24.1864 32.5614V22.4561L26.8811 2.24561C26.9934 1.12281 27.5548 0 28.6776 0Z" stroke="#E4E8EC" stroke-width="1.9" stroke-linejoin="round"/><path clip-path="url(#whistle-6-clip-mouthpiece)" d="M28.2513 3.6351L25.6513 22.8351V29.9351" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
 <g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M28.6776 0H35.4144C36.5372 0 37.0986 1.12281 37.2109 2.24561L39.9057 22.4561V32.5614C39.9057 34.807 24.1864 34.807 24.1864 32.5614V22.4561L26.8811 2.24561C26.9934 1.12281 27.5548 0 28.6776 0Z"/></g>
 </g>
 <g data-part="window">
