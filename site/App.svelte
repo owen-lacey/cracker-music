@@ -79,14 +79,21 @@
 	<CarolPicker />
 
 	<p>
-		TODO: lead-in. Every carol, back to back in alphabetical order, keeping a
-		running count of each number.
+		Now I don't expect you to listen to all 20 carols, but here they are back to
+		back, keeping track of their total score as they go.
 	</p>
 	<CarolsRace />
 
 	<p>
-		Adding up the tallies for each carol tells us which numbers are the busiest.
-		Highlight a carol to its contribution to the scores.
+		After a strong start from 1, number 3 eventually takes the lead and stays
+		there after a dominant performance in Jingle Bells. I'll accept a small
+		caveat in that 1 and 8 are technically the name note just an octave apart,
+		but we're measuring the number of times that specific bell is rung so there
+		is a difference for our purposes.
+	</p>
+	<p>
+		Below are the final results. Select a carol to see its contribution to the
+		scores.
 	</p>
 	<CarolsTally />
 
