@@ -7,10 +7,14 @@ import { WHISTLES, whistleOf, type Whistle } from "../src/whistles";
 
 /** How a note reads in the post: the number of the instrument that plays it, or, when none does, its degree with no octave mark. */
 export function noteLabel(note: ScaleNote): string {
+	const number = noteNumber(note);
+	return number === null ? formatSlot({ ...note, octave: 0 }) : String(number);
+}
+
+/** The number of the instrument that plays a note, or null when none does. */
+export function noteNumber(note: ScaleNote): InstrumentNumber | null {
 	const whistle = whistleOf(note);
-	return whistle === null
-		? formatSlot({ ...note, octave: 0 })
-		: String(numberFor(whistle));
+	return whistle === null ? null : numberFor(whistle);
 }
 
 /** Cracker instruments are numbered 1–8, low to high. */

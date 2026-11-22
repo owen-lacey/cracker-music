@@ -84,6 +84,7 @@
 			{@const count = counts[number - 1]}
 			<li
 				class:latest={number === latest}
+				data-note={number}
 				style:--share={most === 0 ? 0 : count / most}
 				aria-label="{number}: {count} notes"
 			>
@@ -193,11 +194,11 @@
 	}
 
 	.latest .bar {
-		background: var(--focus-color);
+		background: var(--note);
 	}
 
 	.latest .number {
-		color: var(--focus-color);
+		color: var(--note);
 	}
 
 	.speed {

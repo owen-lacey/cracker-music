@@ -9,14 +9,14 @@
 <clipPath id="whistle-2-clip-mouthpiece-band" clip-path="url(#whistle-2-clip-mouthpiece-right)"><path clip-rule="evenodd" d="M44.6463 12.2687H51.3832C52.506 12.2687 53.0674 13.3915 53.1797 14.5143L55.8744 34.7248V44.8301C55.8744 47.0757 40.1551 47.0757 40.1551 44.8301V34.7248L42.8498 14.5143C42.9621 13.3915 43.5235 12.2687 44.6463 12.2687ZM46.3305 12.2687H49.699C50.2604 12.2687 50.5411 13.3915 50.5972 14.5143L51.9446 34.7248V44.8301C51.9446 47.0757 44.0849 47.0757 44.0849 44.8301V34.7248L45.4323 14.5143C45.4884 13.3915 45.7691 12.2687 46.3305 12.2687Z"/></clipPath>
 </defs>
 <g data-part="base">
-<g data-layer="fill"><path d="M48.0147 131.0195C63.5179 131.0195 76.0849 127.5008 76.0849 123.1599C76.0849 118.819 63.5179 115.3003 48.0147 115.3003C32.5116 115.3003 19.9445 118.819 19.9445 123.1599C19.9445 127.5008 32.5116 131.0195 48.0147 131.0195Z" fill="#F0223E"/></g>
-<g data-layer="shade"><path clip-path="url(#whistle-2-clip-base)" d="M48.0147 119.5106L78.0849 122.5751L78.0849 127.6279L48.0147 124.5634Z" fill="#B81E35"/></g>
+<g data-layer="fill"><path d="M48.0147 131.0195C63.5179 131.0195 76.0849 127.5008 76.0849 123.1599C76.0849 118.819 63.5179 115.3003 48.0147 115.3003C32.5116 115.3003 19.9445 118.819 19.9445 123.1599C19.9445 127.5008 32.5116 131.0195 48.0147 131.0195Z" fill="#F37820"/></g>
+<g data-layer="shade"><path clip-path="url(#whistle-2-clip-base)" d="M48.0147 119.5106L78.0849 122.5751L78.0849 127.6279L48.0147 124.5634Z" fill="#CB5B0B"/></g>
 <g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M48.0147 131.0195C63.5179 131.0195 76.0849 127.5008 76.0849 123.1599C76.0849 118.819 63.5179 115.3003 48.0147 115.3003C32.5116 115.3003 19.9445 118.819 19.9445 123.1599C19.9445 127.5008 32.5116 131.0195 48.0147 131.0195Z"/></g>
 </g>
 <g data-part="tube">
-<g data-layer="fill"><path d="M40.1551 43.0132H55.8744V122.037C55.8744 125.4055 40.1551 125.4055 40.1551 122.037V43.0132Z" fill="#F0223E"/></g>
-<g data-layer="shade"><rect clip-path="url(#whistle-2-clip-tube-band)" x="39.1551" y="42.0132" width="17.7193" height="84.3923" fill="#B81E35"/></g>
-<g data-layer="highlight"><path clip-path="url(#whistle-2-clip-tube-band)" d="M40.1551 43.0132H55.8744V122.037C55.8744 125.4055 40.1551 125.4055 40.1551 122.037V43.0132Z" stroke="#F0223E" stroke-width="1.9" stroke-linejoin="round"/></g>
+<g data-layer="fill"><path d="M40.1551 43.0132H55.8744V122.037C55.8744 125.4055 40.1551 125.4055 40.1551 122.037V43.0132Z" fill="#F37820"/></g>
+<g data-layer="shade"><rect clip-path="url(#whistle-2-clip-tube-band)" x="39.1551" y="42.0132" width="17.7193" height="84.3923" fill="#CB5B0B"/></g>
+<g data-layer="highlight"><path clip-path="url(#whistle-2-clip-tube-band)" d="M40.1551 43.0132H55.8744V122.037C55.8744 125.4055 40.1551 125.4055 40.1551 122.037V43.0132Z" stroke="#F37820" stroke-width="1.9" stroke-linejoin="round"/></g>
 <g data-layer="line" stroke="#4C4D61" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"><path d="M40.1551 43.0132H55.8744V122.037C55.8744 125.4055 40.1551 125.4055 40.1551 122.037V43.0132Z"/></g>
 </g>
 <g data-part="mouthpiece">

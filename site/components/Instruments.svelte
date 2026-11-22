@@ -29,7 +29,7 @@
 		{@attach fit}
 	>
 		{#each NUMBERS as number (number)}
-			<figure>
+			<figure data-note={number}>
 				<div class="art">
 					<Instrument
 						bind:this={instruments[number - 1]}
@@ -98,14 +98,14 @@
 
 	@keyframes ring-out {
 		from {
-			color: var(--focus-color);
+			color: var(--note);
 		}
 	}
 
 	@keyframes swell {
 		from,
 		75% {
-			color: var(--focus-color);
+			color: var(--note);
 		}
 	}
 </style>

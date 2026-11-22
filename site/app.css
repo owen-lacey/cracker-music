@@ -1,6 +1,15 @@
 :root {
 	--ink: #4c4d61;
-	--focus-color: #f0223e;
+	--focus-color: var(--ink);
+	/* Each instrument's colour, low to high; mirrors the plastic base fill in its artwork (site/assets/instruments). */
+	--note-1: #f0223e;
+	--note-2: #f37820;
+	--note-3: #f5ba0a;
+	--note-4: #7ab931;
+	--note-5: #259d5d;
+	--note-6: #3170dd;
+	--note-7: #824ed0;
+	--note-8: #e33196;
 	--instrument-gap: 1.5rem;
 	--number-color: #707985;
 	--number-gap: 0.5rem;
@@ -58,8 +67,8 @@
 	--split-header-width: 3rem;
 	--split-cell-padding: 0.375rem 0;
 	--split-cell-radius: 4px;
-	/* A person's tint: over an even share fades to the focus red, under it to blue. */
-	--split-over-color: var(--focus-color);
+	/* A person's tint: over an even share fades to red, under it to blue. */
+	--split-over-color: #f0223e;
 	--split-under-color: #2f6fde;
 	--split-key-width: 14rem;
 	--split-key-height: 0.5rem;
@@ -123,6 +132,39 @@
 	syntax: "<number>";
 	inherits: false;
 	initial-value: 0;
+}
+
+/* Anything tagged with an instrument number takes that instrument's colour as `--note`. */
+[data-note="1"] {
+	--note: var(--note-1);
+}
+
+[data-note="2"] {
+	--note: var(--note-2);
+}
+
+[data-note="3"] {
+	--note: var(--note-3);
+}
+
+[data-note="4"] {
+	--note: var(--note-4);
+}
+
+[data-note="5"] {
+	--note: var(--note-5);
+}
+
+[data-note="6"] {
+	--note: var(--note-6);
+}
+
+[data-note="7"] {
+	--note: var(--note-7);
+}
+
+[data-note="8"] {
+	--note: var(--note-8);
 }
 
 body {

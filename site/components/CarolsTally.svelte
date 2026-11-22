@@ -34,6 +34,7 @@
 			<li
 				style:--share={most === 0 ? 0 : total / most}
 				style:--part={total === 0 ? 0 : part / total}
+				data-note={number}
 				aria-label={parts === null
 					? `${number}: ${total} notes`
 					: `${number}: ${part} of ${total} notes`}
@@ -100,7 +101,7 @@
 	/* The picked carol's share of the bar, from the bottom up. */
 	.slice {
 		height: calc(var(--part) * 100%);
-		background: var(--focus-color);
+		background: var(--note);
 		transition: height var(--tally-duration);
 	}
 

@@ -19,7 +19,7 @@
 		stop
 	} from "../../src/player";
 	import { swingDelay } from "../../src/swing";
-	import { noteLabel } from "../instruments";
+	import { noteLabel, noteNumber } from "../instruments";
 	import { selection } from "../selection.svelte";
 
 	interface Props {
@@ -58,7 +58,7 @@
 	const midis = $derived(slots.map((slot) => (slot ? midiFor(slot) : null)));
 	const notes = $derived(
 		slots.flatMap((slot, index) =>
-			slot ? [{ index, label: noteLabel(slot) }] : []
+			slot ? [{ index, label: noteLabel(slot), number: noteNumber(slot) }] : []
 		)
 	);
 
@@ -262,6 +262,7 @@
 				<li
 					style:--index={note.index}
 					style:--delay={swingDelay(note.index, swing)}
+					data-note={note.number}
 					class:sounding={note.index === sounding}
 					class:past={note.index !== sounding && note.index + 1 <= at}
 				>
@@ -338,8 +339,9 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.notes .sounding {
-		color: var(--focus-color);
+	/* A note off the instruments has no `data-note`, so it stays in ink as it sounds. */
+	.notes .sounding[data-note] {
+		color: var(--note);
 	}
 
 	.notes .past {
