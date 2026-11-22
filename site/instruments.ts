@@ -41,6 +41,9 @@ export const KIND_LABELS: Record<InstrumentKind, string> = {
 	xylophone: "Xylophones"
 };
 
+/** The widest artwork of any kind, in px; every row scales to fit it so all kinds share one scale. */
+const ARTWORK_WIDTH = __ARTWORK_WIDTH__;
+
 /** The tallest artwork of any kind, in px; a row reserves it so its height holds when the kind changes. */
 export const ARTWORK_HEIGHT = __ARTWORK_HEIGHT__;
 
@@ -119,8 +122,9 @@ export function anchor(kind: InstrumentKind): Attachment<HTMLElement> {
 
 /**
  * Gives every instrument in a row an equal slot and shrinks the row to fit its width on one line:
- * sets `--slot` to the widest artwork's natural width, and `--fit` (at most 1) to the row's width
- * over the slots' natural width plus their unscaled `--instrument-gap`s.
+ * sets `--slot` to the row's widest artwork's natural width, and `--fit` (at most 1) to the row's
+ * width over the widest artwork of any kind's slots plus their unscaled `--instrument-gap`s, so
+ * every kind shrinks by the same factor and the row's height holds when the kind changes.
  * Each child of the row holds one instrument, whose first `<svg>` is its artwork.
  */
 export const fit: Attachment<HTMLElement> = (row) => {
@@ -136,7 +140,7 @@ export const fit: Attachment<HTMLElement> = (row) => {
 		const gap = parseFloat(
 			getComputedStyle(row).getPropertyValue("--instrument-gap")
 		);
-		const natural = slot * items.length + gap * (items.length - 1);
+		const natural = ARTWORK_WIDTH * items.length + gap * (items.length - 1);
 		row.style.setProperty("--slot", `${slot}px`);
 		row.style.setProperty("--fit", `${Math.min(1, row.clientWidth / natural)}`);
 	};
