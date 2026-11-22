@@ -95,7 +95,11 @@
 		width: var(--tally-bar-width);
 		height: calc(var(--share) * (100% - 1lh - var(--number-gap)));
 		border-radius: var(--tally-bar-radius) var(--tally-bar-radius) 0 0;
-		background: var(--tally-bar-color);
+		background: color-mix(
+			in srgb,
+			var(--note) var(--tally-bar-tint),
+			var(--surface)
+		);
 	}
 
 	/* The picked carol's share of the bar, from the bottom up. */

@@ -133,7 +133,11 @@
 		width: var(--tally-bar-width);
 		height: calc(var(--share) * 100%);
 		border-radius: var(--tally-bar-radius) var(--tally-bar-radius) 0 0;
-		background: var(--tally-bar-color);
+		background: color-mix(
+			in srgb,
+			var(--note) var(--tally-bar-tint),
+			var(--surface)
+		);
 		transition:
 			height var(--tally-duration),
 			background-color var(--tally-duration);

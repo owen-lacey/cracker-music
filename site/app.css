@@ -56,7 +56,8 @@
 	--carols-tally-height: 16rem;
 	--tally-bar-width: 1.5rem;
 	--tally-bar-radius: 4px;
-	--tally-bar-color: #707985;
+	/* Bars sit in a pale tint of their note's colour; the note sounding, or the picked carol's slice, is full strength. */
+	--tally-bar-tint: 35%;
 	/* Narrows on phones so all eight bars fit the column. */
 	--tally-gap: min(var(--instrument-gap), 3vw);
 	--tally-duration: 100ms;
