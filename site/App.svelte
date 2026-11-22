@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CarolPicker from "./components/CarolPicker.svelte";
+	import CarolsRace from "./components/CarolsRace.svelte";
 	import CarolsTally from "./components/CarolsTally.svelte";
 	import CarolTally from "./components/CarolTally.svelte";
 	import CarolTrack from "./components/CarolTrack.svelte";
@@ -78,6 +79,12 @@
 	<CarolPicker />
 
 	<p>
+		TODO: lead-in. Every carol, back to back in alphabetical order, keeping a
+		running count of each number.
+	</p>
+	<CarolsRace />
+
+	<p>
 		Adding up the tallies for each carol tells us which numbers are the busiest.
 		Highlight a carol to its contribution to the scores.
 	</p>
@@ -101,6 +108,7 @@
 		<li>Each note is a ball which drops in a bucket rather than histogram?</li>
 		<li>Need to make a viz box or something</li>
 		<li>What if they don't have certain carols?</li>
+		<li>participation st dev?</li>
 	</ul>
 </main>
 

@@ -6,7 +6,6 @@
 <script lang="ts">
 	import { Pause, Play, RotateCcw, SkipForward } from "@lucide/svelte";
 	import { onDestroy, untrack, type Snippet } from "svelte";
-	import { type Slot } from "../../src/melody";
 	import { midiFor } from "../../src/pitch";
 	import {
 		pause,
@@ -15,37 +14,41 @@
 		resume,
 		seek,
 		setKind,
-		setTempo,
+		setSpeed,
 		stop
 	} from "../../src/player";
 	import { swingDelay } from "../../src/swing";
+	import { melodyAt, melodyStarts, type Melody } from "../../src/timeline";
 	import { noteLabel, noteNumber } from "../instruments";
 	import { selection } from "../selection.svelte";
 
 	interface Props {
-		title: string;
-		slots: Slot[];
-		/** Quarter notes per minute; a change takes effect straight away while playing. */
-		tempo: number;
-		/** Whether the melody plays swung; odd slots are drawn as late as they sound. */
-		swing: boolean;
-		/** Playing position in 16th slots; the track slides so this slot sits on the playhead. */
+		/** Played back to back as one run; the track scrolls through them as one strip. */
+		melodies: Melody[];
+		/** Multiplies each melody's tempo; a change takes effect straight away while playing. */
+		speed?: number;
+		/** Playing position in 16th slots across the joined melodies; the track slides so this slot sits on the playhead. */
 		at?: number;
-		onslot?: (index: number) => void;
-		/** Whether to show a skip-to-end control, which stops playback and moves to the last slot. */
+		/** Called with each note's slot across the joined melodies as it sounds. */
+		onslot?: (slot: number) => void;
+		/**
+		 * Whether to show a skip control: to the next melody's start, playing on if playing; from
+		 * the last melody, it stops playback and moves to the end.
+		 */
 		skippable?: boolean;
+		/** Whether to show a slider across every melody, for moving a long way at once. */
+		timeline?: boolean;
 		/** Extra controls, placed after play, replay and skip. */
 		children?: Snippet;
 	}
 
 	let {
-		title,
-		slots,
-		tempo,
-		swing,
+		melodies,
+		speed = 1,
 		at = $bindable(0),
 		onslot,
 		skippable = false,
+		timeline = false,
 		children
 	}: Props = $props();
 
@@ -55,47 +58,91 @@
 	const BEAT = 4;
 
 	const self = Symbol("track");
-	const midis = $derived(slots.map((slot) => (slot ? midiFor(slot) : null)));
+	const starts = $derived(melodyStarts(melodies));
+	const total = $derived(starts[melodies.length]);
+	/** The melodies as the player plays them. */
+	const segments = $derived(
+		melodies.map((melody) => ({
+			slots: melody.slots.map((slot) => (slot ? midiFor(slot) : null)),
+			tempo: melody.tempo,
+			swing: melody.swing
+		}))
+	);
+	/** Every slot across the joined melodies. */
+	const joined = $derived(melodies.flatMap((melody) => melody.slots));
+	/** The melody holding the position, which names the track. */
+	const current = $derived(melodyAt(starts, at));
+	const shown = $derived<Melody | undefined>(melodies[current]);
+	/** The melodies either side of the current one: one melody is wider than the track, so the rest stay out of view. */
+	const nearby = $derived(
+		melodies
+			.map((melody, index) => ({ melody, index }))
+			.slice(Math.max(current - 1, 0), current + 2)
+	);
+	/** The nearby notes, each at its slot on the joined melodies. */
 	const notes = $derived(
-		slots.flatMap((slot, index) =>
-			slot ? [{ index, label: noteLabel(slot), number: noteNumber(slot) }] : []
+		nearby.flatMap(({ melody, index }) =>
+			melody.slots.flatMap((slot, local) =>
+				slot
+					? [
+							{
+								slot: starts[index] + local,
+								delay: swingDelay(local, melody.swing),
+								label: noteLabel(slot),
+								number: noteNumber(slot)
+							}
+						]
+					: []
+			)
 		)
+	);
+	/** Where each nearby melody after the first begins, in slots: half a slot before its first slot, clear of its notes. */
+	const dividers = $derived(
+		nearby
+			.filter(({ index }) => index > 0)
+			.map(({ index }) => starts[index] - 0.5)
 	);
 
 	let status = $state<Status>("idle");
+	/** The slot sounding, across the joined melodies. */
 	let sounding = $state<number | null>(null);
-	/** A drag on the track in progress: where it started, and whether to play on when let go. */
-	let drag = $state<{
-		x: number;
-		from: number;
-		slot: number;
-		resume: boolean;
-	} | null>(null);
+	/** Playback held while the position is moved by hand, and whether to play on when let go. */
+	let held = $state<{ resume: boolean } | null>(null);
+	/** A drag on the track in progress: where it started. */
+	let drag = $state<{ x: number; from: number; slot: number } | null>(null);
 
-	function onSlot(index: number) {
-		if (slots[index] === null) return;
-		sounding = index;
-		onslot?.(index);
+	function onSlot(slot: number) {
+		if (joined[slot] === null) return;
+		sounding = slot;
+		onslot?.(slot);
 	}
 
 	/* The track stays at the end; the last followed frame falls just short, so settle on it exactly. */
 	function end() {
-		at = slots.length;
+		at = total;
 		status = "idle";
 		sounding = null;
 	}
 
+	const last = $derived(current >= melodies.length - 1);
+
 	function skip() {
-		if (player.owner === self && status !== "idle") stop();
-		end();
+		if (last) {
+			if (player.owner === self && status !== "idle") stop();
+			end();
+			return;
+		}
+		hold();
+		moveTo(starts[current + 1]);
+		letGo();
 	}
 
 	async function start(from: number) {
-		player.owner = self;
 		status = "loading";
+		player.owner = self;
 		sounding = null;
-		setTempo(tempo);
-		await play(midis, swing, selection.kind, onSlot, end, from);
+		setSpeed(speed);
+		await play(segments, selection.kind, onSlot, end, from);
 		/* Another track may have taken the player while the instrument loaded. */
 		if (player.owner === self) status = "playing";
 	}
@@ -107,7 +154,7 @@
 		} else if (status === "paused") {
 			resume();
 			status = "playing";
-		} else void start(at >= slots.length ? 0 : at);
+		} else void start(at >= total ? 0 : at);
 	}
 
 	/** Width of one slot in px; `--track-slot` is registered as a length so it resolves. */
@@ -115,26 +162,37 @@
 		return parseFloat(getComputedStyle(track).getPropertyValue("--track-slot"));
 	}
 
+	/** Holds playback while the position is moved by hand. */
+	function hold() {
+		if (held) return;
+		held = { resume: status === "playing" };
+		if (held.resume) pause();
+	}
+
+	function letGo() {
+		if (!held) return;
+		if (status === "playing" || status === "paused") {
+			seek(at);
+			if (held.resume) resume();
+		}
+		held = null;
+	}
+
 	function grab(event: PointerEvent) {
 		const track = event.currentTarget as HTMLElement;
 		track.setPointerCapture(event.pointerId);
-		drag = {
-			x: event.clientX,
-			from: at,
-			slot: slotWidth(track),
-			resume: status === "playing"
-		};
-		if (drag.resume) pause();
+		drag = { x: event.clientX, from: at, slot: slotWidth(track) };
+		hold();
 	}
 
-	/** Moves the track; a playing or paused melody carries on from there. */
+	/** Moves the track; a playing or paused run carries on from there once let go. */
 	function moveTo(slot: number) {
 		at = clamp(slot);
 		sounding = null;
 	}
 
 	function clamp(slot: number): number {
-		return Math.min(Math.max(slot, 0), slots.length);
+		return Math.min(Math.max(slot, 0), total);
 	}
 
 	function scrub(event: PointerEvent) {
@@ -142,37 +200,38 @@
 		moveTo(drag.from - (event.clientX - drag.x) / drag.slot);
 	}
 
-	function seekIfStarted() {
-		if (status === "playing" || status === "paused") seek(at);
-	}
-
 	function release() {
 		if (!drag) return;
-		seekIfStarted();
-		if (drag.resume) resume();
 		drag = null;
+		letGo();
+	}
+
+	function slide(event: Event) {
+		hold();
+		moveTo(Number((event.currentTarget as HTMLInputElement).value));
 	}
 
 	/**
-	 * The arrow keys scrub a beat at a time. While playing, the track follows the audio to the
-	 * new spot, since notes already scheduled for the next moment still sound first.
+	 * The arrow keys scrub a beat at a time. While playing, the track follows the audio to the new
+	 * spot, since notes already scheduled for the next moment still sound first.
 	 */
 	function nudge(event: KeyboardEvent) {
 		const step = { ArrowLeft: -BEAT, ArrowRight: BEAT }[event.key];
 		if (step === undefined) return;
 		event.preventDefault();
+		const to = clamp(at + step);
 		if (status === "playing") {
 			sounding = null;
-			seek(clamp(at + step));
-		} else {
-			moveTo(at + step);
-			seekIfStarted();
+			seek(to);
+			return;
 		}
+		moveTo(to);
+		if (status === "paused") seek(to);
 	}
 
-	/* Follows while paused too: the melody plays on for a moment after a pause. */
+	/* Follows while paused too: the run plays on for a moment after a pause. */
 	$effect(() => {
-		if ((status !== "playing" && status !== "paused") || drag) return;
+		if ((status !== "playing" && status !== "paused") || held) return;
 		let frame = requestAnimationFrame(function follow() {
 			at = position();
 			frame = requestAnimationFrame(follow);
@@ -190,9 +249,9 @@
 	});
 
 	$effect(() => {
-		const bpm = tempo;
+		const multiplier = speed;
 		untrack(() => {
-			if (status !== "idle") setTempo(bpm);
+			if (status !== "idle") setSpeed(multiplier);
 		});
 	});
 
@@ -213,7 +272,7 @@
 	<div class="controls">
 		<button
 			aria-label={status === "playing" ? "Pause" : "Play"}
-			disabled={status === "loading" || slots.length === 0}
+			disabled={status === "loading" || total === 0}
 			onclick={toggle}
 		>
 			{#if status === "playing"}
@@ -231,8 +290,8 @@
 		</button>
 		{#if skippable}
 			<button
-				aria-label="Skip to end"
-				disabled={at >= slots.length || status === "loading"}
+				aria-label={last ? "Skip to end" : "Skip to next"}
+				disabled={at >= total || status === "loading"}
 				onclick={skip}
 			>
 				<SkipForward class="solid" />
@@ -247,9 +306,9 @@
 		style:--position={at}
 		role="slider"
 		tabindex="0"
-		aria-label="{title} position"
+		aria-label="{shown?.title ?? 'Melody'} position"
 		aria-valuemin={0}
-		aria-valuemax={slots.length}
+		aria-valuemax={total}
 		aria-valuenow={Math.round(at)}
 		onpointerdown={grab}
 		onpointermove={scrub}
@@ -257,21 +316,45 @@
 		onpointercancel={release}
 		onkeydown={nudge}
 	>
-		<ol class="notes">
-			{#each notes as note (note.index)}
-				<li
-					style:--index={note.index}
-					style:--delay={swingDelay(note.index, swing)}
-					data-note={note.number}
-					class:sounding={note.index === sounding}
-					class:past={note.index !== sounding && note.index + 1 <= at}
-				>
-					{note.label}
-				</li>
+		<div class="strip">
+			{#each dividers as divider (divider)}
+				<svg class="divider" style:--index={divider} aria-hidden="true">
+					<line x1="50%" x2="50%" y2="100%" />
+				</svg>
 			{/each}
-		</ol>
+			<ol class="notes">
+				{#each notes as note (note.slot)}
+					<li
+						style:--index={note.slot}
+						style:--delay={note.delay}
+						data-note={note.number}
+						class:sounding={note.slot === sounding}
+						class:past={note.slot !== sounding && note.slot + 1 <= at}
+					>
+						{note.label}
+					</li>
+				{/each}
+			</ol>
+		</div>
 	</div>
 </div>
+
+{#if timeline}
+	<input
+		class="timeline"
+		type="range"
+		min={0}
+		max={total}
+		step="any"
+		value={at}
+		aria-label="Position across every melody"
+		onpointerdown={hold}
+		oninput={slide}
+		onchange={letGo}
+		onpointerup={letGo}
+		onpointercancel={letGo}
+	/>
+{/if}
 
 <style>
 	.row {
@@ -319,14 +402,31 @@
 		background: var(--track-line-color);
 	}
 
-	.notes {
+	/* The joined melodies, slid so the position sits on the playhead. */
+	.strip {
 		position: absolute;
 		inset: 0 auto;
 		left: var(--track-playhead);
+		translate: calc(var(--position) * var(--track-slot) * -1) 0;
+	}
+
+	.notes {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		translate: calc(var(--position) * var(--track-slot) * -1) 0;
+	}
+
+	/* Where one melody ends and the next begins, dashed like the race chart's divider. */
+	.divider {
+		position: absolute;
+		top: 0;
+		left: calc(var(--index) * var(--track-slot));
+		width: var(--track-line);
+		height: 100%;
+		overflow: visible;
+		translate: -50% 0;
+		stroke: var(--divider-color);
+		stroke-dasharray: var(--divider-dash);
 	}
 
 	.notes li {
@@ -346,6 +446,19 @@
 
 	.notes .past {
 		opacity: var(--track-past-opacity);
+	}
+
+	/* Full width under the track, in the ink colour rather than the browser's accent. */
+	.timeline {
+		display: block;
+		width: 100%;
+		margin: var(--timeline-margin) 0 0;
+		accent-color: var(--ink);
+	}
+
+	.timeline:focus-visible {
+		outline: 2px solid var(--focus-color);
+		outline-offset: 4px;
 	}
 
 	.controls {

@@ -33,10 +33,14 @@
 	<!-- A new carol gets a new track, which stops the old one's playback. -->
 	{#key slug}
 		<MelodyTrack
-			title={sheet.title}
-			{slots}
-			tempo={sheet.tempo}
-			swing={isSwung(slug)}
+			melodies={[
+				{
+					title: sheet.title,
+					slots,
+					tempo: sheet.tempo,
+					swing: isSwung(slug)
+				}
+			]}
 			onslot={ring}
 		/>
 	{/key}

@@ -51,6 +51,7 @@
 	--track-line: 2px;
 	--track-line-color: #e4e8ec;
 	--track-past-opacity: 0.35;
+	--timeline-margin: 1rem;
 	--tally-height: 8rem;
 	--carols-tally-height: 16rem;
 	--tally-bar-width: 1.5rem;
@@ -61,6 +62,20 @@
 	--tally-duration: 100ms;
 	--tally-title-margin: 1rem;
 	--tally-title-font-size: 0.875rem;
+	--race-height: 16rem;
+	/* Room right of the lines for their numbers, and left of the axis for its counts. */
+	--race-label-room: 2rem;
+	--race-axis-room: 2.5rem;
+	--race-line-width: 2px;
+	/* The line of the note just played, drawn heavier over the rest. */
+	--race-latest-width: 3.5px;
+	--race-grid-color: #e4e8ec;
+	--race-font-size: 0.875rem;
+	/* The lines draw out from the left at this width per slot until they reach the right, then the axis squeezes. */
+	--race-max-slot: 30px;
+	--divider-color: #cdd4db;
+	--divider-dash: 2 4;
+	--race-band-hover-color: rgb(76 77 97 / 0.06);
 	/* Small and tight so the people column and eight person cells fit a 360px phone. */
 	--split-gap: min(0.25rem, 0.75vw);
 	--split-font-size: min(0.875rem, 3.2vw);
@@ -116,6 +131,13 @@
 
 /* Registered as a length so a drag on the Jingle Bells track reads it resolved to px. */
 @property --track-slot {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+/* Registered as a length so the race chart reads it resolved to px. */
+@property --race-max-slot {
 	syntax: "<length>";
 	inherits: true;
 	initial-value: 0px;

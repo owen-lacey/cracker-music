@@ -23,7 +23,7 @@ import {
 	DEFAULT_TEMPO,
 	play,
 	preview,
-	setTempo,
+	setSpeed,
 	setTranspose,
 	stop
 } from "../src/player";
@@ -174,7 +174,8 @@ export function App() {
 	}
 
 	function changeTempo(bpm: number) {
-		setTempo(bpm);
+		/* The melody plays at the default tempo times the speed, so a change takes hold while playing. */
+		setSpeed(bpm / DEFAULT_TEMPO);
 		setTempoState(bpm);
 	}
 
@@ -195,11 +196,11 @@ export function App() {
 			return;
 		}
 		const start = editor.selection ? selectionRange(editor.selection).start : 0;
-		const midis = editor.slots.map((slot) => (slot ? midiFor(slot) : null));
+		const slots = editor.slots.map((slot) => (slot ? midiFor(slot) : null));
 		setPlaying(true);
+		setSpeed(tempo / DEFAULT_TEMPO);
 		void play(
-			midis,
-			isSwung(carol.slug),
+			[{ slots, tempo: DEFAULT_TEMPO, swing: isSwung(carol.slug) }],
 			"bell",
 			setActiveSlot,
 			() => {

@@ -1,6 +1,7 @@
 import * as Tone from "tone";
-import { SWING_DELAY } from "./swing";
+import { swingDelay } from "./swing";
 import { groupTakes, nextTake, type SampleFiles } from "./takes";
+import { melodyAt, melodyStarts } from "./timeline";
 
 export const INSTRUMENT_KINDS = ["bell", "whistle", "xylophone"] as const;
 export type InstrumentKind = (typeof INSTRUMENT_KINDS)[number];
@@ -58,13 +59,26 @@ const samplers = new Map<InstrumentKind, Tone.Sampler[]>();
 /** The take each instrument last played, so the next note plays a different one. */
 const lastTakes = new Map<InstrumentKind, number>();
 
+/** One melody of a run played back to back: a MIDI note or rest per slot, ♩ per minute and whether it swings. */
+export interface Segment {
+	slots: (number | null)[];
+	tempo: number;
+	swing: boolean;
+}
+
 interface SlotEvent {
 	time: string;
 	midi: number | null;
-	index: number;
+	/** The slot on the joined run. */
+	slot: number;
+	/** How late the slot sounds, in slots. */
+	delay: number;
 }
 
 let part: Tone.Part<SlotEvent> | undefined;
+
+/** The run playing and where each of its segments starts, in slots, then its length. */
+let run: { segments: Segment[]; starts: number[] } | undefined;
 
 /** The instrument the melody plays on; `setKind` swaps it without stopping playback. */
 let voice: { kind: InstrumentKind; takes: Tone.Sampler[] } | undefined;
@@ -74,7 +88,8 @@ let wantedKind: InstrumentKind | undefined;
 /** Playback tempo in quarter notes per minute. */
 export const DEFAULT_TEMPO = 100;
 
-let tempo = DEFAULT_TEMPO;
+/** Multiplies every segment's tempo. */
+let speed = 1;
 let transpose = 0;
 /** Audio time the last start, resume or paused seek takes effect, a look-ahead after the call. */
 let settledAt = 0;
@@ -114,10 +129,21 @@ function sound(
 	else sampler.triggerAttackRelease(frequency(midi), duration, time);
 }
 
-/** Sets the tempo, taking effect immediately if a melody is playing. */
-export function setTempo(bpm: number): void {
-	tempo = bpm;
-	Tone.getTransport().bpm.value = bpm;
+/** The tempo the run plays at a slot, in ♩ per minute. */
+function bpmAt(
+	current: { segments: Segment[]; starts: number[] },
+	slot: number
+): number {
+	return current.segments[melodyAt(current.starts, slot)].tempo * speed;
+}
+
+/** Multiplies every segment's tempo, taking effect immediately if a run is playing. */
+export function setSpeed(multiplier: number): void {
+	speed = multiplier;
+	if (!run) return;
+	const transport = Tone.getTransport();
+	const slot = transport.getTicksAtTime(Tone.now()) / ticksPerSlot();
+	transport.bpm.value = bpmAt(run, slot);
 }
 
 /** Shifts all playback by this many semitones, from the next note sounded. */
@@ -144,6 +170,7 @@ function halt(): void {
 	Tone.getDraw().cancel();
 	part?.dispose();
 	part = undefined;
+	run = undefined;
 }
 
 export function stop(): void {
@@ -151,9 +178,9 @@ export function stop(): void {
 	for (const takes of samplers.values()) releaseAll(takes);
 }
 
-/** Position of a 16th-note slot, in bars:beats:sixteenths, so it follows tempo changes. */
-function slotTime(index: number): string {
-	return `0:0:${index}`;
+/** Position of a 16th-note slot, in ticks, so it follows tempo changes. */
+function slotTime(slot: number): string {
+	return `${slot * ticksPerSlot()}i`;
 }
 
 /** Transport ticks in one 16th-note slot. */
@@ -161,48 +188,64 @@ function ticksPerSlot(): number {
 	return Tone.getTransport().PPQ / 4;
 }
 
-/**
- * Tone delays each off-subdivision tick by `swing` × two-thirds of a subdivision pair; with a
- * one-slot subdivision that delay is `swing` × ⅔ slot, so this amount delays odd slots by SWING_DELAY.
- */
-const TONE_SWING = SWING_DELAY * (3 / 2);
+/** Every slot of the run, at its place on the joined run, odd slots of swung segments sounding late. */
+function slotEvents(segments: Segment[], starts: number[]): SlotEvent[] {
+	return segments.flatMap((segment, index) =>
+		segment.slots.map((midi, local) => ({
+			time: slotTime(starts[index] + local),
+			midi,
+			slot: starts[index] + local,
+			delay: swingDelay(local, segment.swing)
+		}))
+	);
+}
+
+/** Seconds one slot lasts at an audio time. */
+function slotSeconds(time: number): number {
+	return 60 / Tone.getTransport().bpm.getValueAtTime(time) / 4;
+}
 
 /**
- * Plays one 16th-note slot per entry on the instrument, from slot `from`; null entries are rests.
- * A swung melody sounds each odd slot SWING_DELAY late. Calls onSlot with each slot's index as
- * it sounds, in sync with the audio.
+ * Plays the segments back to back as one run on the instrument, from slot `from` of the joined
+ * run, without a break between segments: one 16th-note slot per entry, null entries rests, each
+ * segment at its own tempo times the speed. A swung segment sounds each odd slot late. Calls
+ * onSlot with each slot's place on the joined run as it sounds, in sync with the audio.
  */
 export async function play(
-	midis: (number | null)[],
-	swing: boolean,
+	segments: Segment[],
 	kind: InstrumentKind,
-	onSlot: (index: number) => void,
+	onSlot: (slot: number) => void,
 	onEnd: () => void,
 	from = 0
 ): Promise<void> {
 	await setKind(kind);
 	stop();
+	const current = { segments, starts: melodyStarts(segments) };
+	run = current;
 	const transport = Tone.getTransport();
-	transport.bpm.value = tempo;
-	transport.swingSubdivision = "16n";
-	transport.swing = swing ? TONE_SWING : 0;
-	const events = midis.map((midi, index) => ({
-		time: slotTime(index),
-		midi,
-		index
-	}));
-	part = new Tone.Part<SlotEvent>((time, event) => {
-		if (voice && event.midi !== null)
-			sound(voice.kind, voice.takes, event.midi, "16n", time);
-		Tone.getDraw().schedule(() => onSlot(event.index), time);
-	}, events).start(0);
+	transport.bpm.value = bpmAt(current, from);
+	part = new Tone.Part<SlotEvent>(
+		(time, event) => {
+			const at = time + event.delay * slotSeconds(time);
+			if (voice && event.midi !== null)
+				sound(voice.kind, voice.takes, event.midi, "16n", at);
+			Tone.getDraw().schedule(() => onSlot(event.slot), at);
+		},
+		slotEvents(segments, current.starts)
+	).start(0);
+	/* Fires a look-ahead early, so each segment's tempo takes hold exactly as it starts. */
+	segments.forEach((segment, index) => {
+		transport.schedule((time) => {
+			transport.bpm.setValueAtTime(segment.tempo * speed, time);
+		}, slotTime(current.starts[index]));
+	});
 	/* Fires a look-ahead early; the end waits for the audio, as onSlot does, and the last note rings on. */
 	transport.scheduleOnce((time) => {
 		Tone.getDraw().schedule(() => {
 			halt();
 			onEnd();
 		}, time);
-	}, slotTime(midis.length));
+	}, slotTime(current.starts[segments.length]));
 	settledAt = Tone.now();
 	/* Tone reads ticks notation as whole numbers only; "224.64i" would be taken as seconds. */
 	transport.start(settledAt, `${Math.round(from * ticksPerSlot())}i`);
@@ -230,15 +273,16 @@ export function resume(): void {
 	Tone.getTransport().start(settledAt);
 }
 
-/** Moves a playing or paused melody to a position in 16th slots. */
+/** Moves a playing or paused run to a slot of the joined run, at that segment's tempo. */
 export function seek(slot: number): void {
 	const transport = Tone.getTransport();
 	transport.ticks = slot * ticksPerSlot();
+	if (run) transport.bpm.value = bpmAt(run, slot);
 	if (transport.state === "paused") settledAt = Tone.now();
 }
 
 /**
- * The playing position in 16th slots, read at audio time so it lines up with onSlot. Until a
+ * The playing position in 16th slots of the joined run, read at audio time so it lines up with onSlot. Until a
  * start or paused seek takes effect, it is the position it moves to, not the one held before.
  */
 export function position(): number {

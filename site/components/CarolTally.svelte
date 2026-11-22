@@ -1,14 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { isSwung } from "../../src/carols";
-	import { formatSlot, parseMelody } from "../../src/melody";
-	import { swingDelay } from "../../src/swing";
-	import { fold } from "../../src/usage";
-	import { whistleOf } from "../../src/whistles";
 	import { numberFor, type InstrumentNumber } from "../instruments";
-	import { sheetFor } from "../sheets";
+	import { whistleMelody, whistleNotes } from "../notes";
 	import type { Slug } from "../slugs";
 	import MelodyTrack from "./MelodyTrack.svelte";
+	import SpeedButton from "./SpeedButton.svelte";
 
 	interface Props {
 		/** The carol's slug: its data/carols/<slug>.json filename; null shows an empty tally. */
@@ -21,53 +17,32 @@
 
 	const NUMBERS: InstrumentNumber[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
-	const sheet = $derived(slug === null ? null : sheetFor(slug));
-	const swing = $derived(slug !== null && isSwung(slug));
-	/** The melody with notes outside the whistles' octave moved into it, so it plays and counts as the whistles would. */
-	const slots = $derived(
-		sheet === null
-			? []
-			: parseMelody(sheet.melody).map(
-					(slot) => slot && fold(slot, { octaves: true, accidentals: false })
-				)
-	);
-	const tempo = $derived(sheet === null ? 0 : sheet.tempo);
-	/** Every note with the instrument number that plays it and the slot position it sounds at, in melody order. */
-	const notes = $derived(
-		slots.flatMap((slot, index) => {
-			if (slot === null) return [];
-			const whistle = whistleOf(slot);
-			if (whistle === null)
-				throw new Error(`${slug} has ${formatSlot(slot)}, off the whistles`);
-			return [
-				{
-					sounds: index + swingDelay(index, swing),
-					number: numberFor(whistle)
-				}
-			];
-		})
-	);
+	const melody = $derived(slug === null ? null : whistleMelody(slug));
+	const notes = $derived(melody === null ? [] : whistleNotes(melody));
 
 	function tally(upTo: number): number[] {
 		const counts = NUMBERS.map(() => 0);
 		for (const note of notes)
-			if (note.sounds < upTo) counts[note.number - 1] += 1;
+			if (note.sounds < upTo) counts[numberFor(note.whistle) - 1] += 1;
 		return counts;
 	}
 
 	/** The full song's busiest number, so the bars grow into a scale that never changes. */
-	const most = $derived(Math.max(...tally(slots.length)));
+	const most = $derived(Math.max(...tally(melody?.slots.length ?? 0)));
 
 	/** Back to the start whenever the carol changes. */
 	let at = $derived.by(() => {
 		void slug;
 		return 0;
 	});
-	let fast = $state(false);
+	let speed = $state(1);
 
 	/** A note counts once its slot sounds, so scrubbing either way recounts. */
 	const counts = $derived(tally(at));
-	const latest = $derived(notes.findLast((note) => note.sounds < at)?.number);
+	const latest = $derived.by(() => {
+		const whistle = notes.findLast((note) => note.sounds < at)?.whistle;
+		return whistle && numberFor(whistle);
+	});
 </script>
 
 <figure class="tally">
@@ -75,7 +50,7 @@
 		{#if title}
 			{@render title()}
 		{:else}
-			<span class="name">{sheet?.title}</span>
+			<span class="name">{melody?.title}</span>
 		{/if}
 	</figcaption>
 
@@ -99,21 +74,12 @@
 	<!-- A new carol gets a new track, which stops the old one's playback. -->
 	{#key slug}
 		<MelodyTrack
-			title={sheet?.title ?? "Carol"}
-			{slots}
-			tempo={fast ? tempo * 2 : tempo}
-			{swing}
+			melodies={melody === null ? [] : [melody]}
+			{speed}
 			bind:at
 			skippable
 		>
-			<button
-				class="speed"
-				aria-pressed={fast}
-				disabled={sheet === null}
-				onclick={() => (fast = !fast)}
-			>
-				2×
-			</button>
+			<SpeedButton speeds={[1, 2]} bind:speed disabled={melody === null} />
 		</MelodyTrack>
 	{/key}
 </figure>
@@ -199,39 +165,5 @@
 
 	.latest .number {
 		color: var(--note);
-	}
-
-	.speed {
-		padding: var(--toggle-padding);
-		border: var(--toggle-border) solid var(--toggle-border-color);
-		border-radius: var(--toggle-radius);
-		background: none;
-		color: var(--toggle-color);
-		font: inherit;
-		font-variant-numeric: tabular-nums;
-		cursor: pointer;
-		transition:
-			background-color var(--toggle-duration),
-			color var(--toggle-duration);
-	}
-
-	.speed:hover:enabled {
-		color: var(--ink);
-	}
-
-	.speed:disabled {
-		opacity: var(--track-past-opacity);
-		cursor: default;
-	}
-
-	.speed[aria-pressed="true"] {
-		border-color: var(--toggle-active-bg);
-		background: var(--toggle-active-bg);
-		color: var(--toggle-active-color);
-	}
-
-	.speed:focus-visible {
-		outline: 2px solid var(--focus-color);
-		outline-offset: 2px;
 	}
 </style>
