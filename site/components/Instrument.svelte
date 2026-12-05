@@ -40,12 +40,13 @@
 	{#key Artwork}
 		<span class="stage" {@attach anchor(kind)}>
 			{#key plays}
+				<!-- The waves sit inside the body so they swing and dip with it. -->
 				<span class="body" class:playing>
 					<Artwork />
+					{#if playing}
+						<SoundWaves envelope={envelope(kind)} />
+					{/if}
 				</span>
-				{#if playing}
-					<SoundWaves envelope={envelope(kind)} />
-				{/if}
 			{/key}
 		</span>
 	{/key}
@@ -104,7 +105,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.playing,
-		.playing :global(*) {
+		.playing > :global(svg *) {
 			animation: none;
 		}
 	}
