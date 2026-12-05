@@ -41,8 +41,8 @@ export const KIND_LABELS: Record<InstrumentKind, string> = {
 	xylophone: "Xylophones"
 };
 
-/** The widest artwork of any kind, in px; every row scales to fit it so all kinds share one scale. */
-const ARTWORK_WIDTH = __ARTWORK_WIDTH__;
+/** The widest artwork of any kind, in px; every row gives each instrument a slot this wide, so all kinds share one spacing and scale. */
+export const ARTWORK_WIDTH = __ARTWORK_WIDTH__;
 
 /** The tallest artwork of any kind, in px; a row reserves it so its height holds when the kind changes. */
 export const ARTWORK_HEIGHT = __ARTWORK_HEIGHT__;
@@ -121,27 +121,17 @@ export function anchor(kind: InstrumentKind): Attachment<HTMLElement> {
 }
 
 /**
- * Gives every instrument in a row an equal slot and shrinks the row to fit its width on one line:
- * sets `--slot` to the row's widest artwork's natural width, and `--fit` (at most 1) to the row's
- * width over the widest artwork of any kind's slots plus their unscaled `--instrument-gap`s, so
- * every kind shrinks by the same factor and the row's height holds when the kind changes.
- * Each child of the row holds one instrument, whose first `<svg>` is its artwork.
+ * Shrinks a row of instruments to fit its width on one line: sets `--fit` (at most 1) to the row's
+ * width over its children's `ARTWORK_WIDTH` slots plus their unscaled `--instrument-gap`s, so every
+ * kind shrinks by the same factor and the row holds its size when the kind changes.
  */
 export const fit: Attachment<HTMLElement> = (row) => {
 	const resize = () => {
-		const items = [...row.children];
-		const slot = Math.max(
-			...items.map((item) => {
-				const svg = item.querySelector("svg");
-				if (!svg) throw new Error("No artwork to fit in the instruments row");
-				return svg.width.baseVal.value;
-			})
-		);
+		const count = row.children.length;
 		const gap = parseFloat(
 			getComputedStyle(row).getPropertyValue("--instrument-gap")
 		);
-		const natural = ARTWORK_WIDTH * items.length + gap * (items.length - 1);
-		row.style.setProperty("--slot", `${slot}px`);
+		const natural = ARTWORK_WIDTH * count + gap * (count - 1);
 		row.style.setProperty("--fit", `${Math.min(1, row.clientWidth / natural)}`);
 	};
 	const observer = new ResizeObserver(resize);

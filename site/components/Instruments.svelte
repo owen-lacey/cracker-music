@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { envelope, type InstrumentKind } from "../../src/player";
-	import { ARTWORK_HEIGHT, fit, type InstrumentNumber } from "../instruments";
+	import {
+		ARTWORK_HEIGHT,
+		ARTWORK_WIDTH,
+		fit,
+		type InstrumentNumber
+	} from "../instruments";
 	import Instrument from "./Instrument.svelte";
 
 	interface Props {
@@ -21,40 +26,37 @@
 	}
 </script>
 
-<!-- Keyed so `fit` re-measures the slots when the kind (and so the artwork) changes. -->
-{#key kind}
-	<div
-		class="instruments"
-		style:--artwork-height="{ARTWORK_HEIGHT}px"
-		{@attach fit}
-	>
-		{#each NUMBERS as number (number)}
-			<figure data-note={number}>
-				<div class="art">
-					<Instrument
-						bind:this={instruments[number - 1]}
-						{kind}
-						{number}
-						onring={() => (plays[number - 1] += 1)}
-					/>
-				</div>
-				{#key plays[number - 1]}
-					<figcaption
-						class={envelope(kind)}
-						class:sounding={plays[number - 1] > 0}
-					>
-						{number}
-					</figcaption>
-				{/key}
-			</figure>
-		{/each}
-	</div>
-{/key}
+<div
+	class="instruments"
+	style:--slot="{ARTWORK_WIDTH}px"
+	style:--artwork-height="{ARTWORK_HEIGHT}px"
+	{@attach fit}
+>
+	{#each NUMBERS as number (number)}
+		<figure data-note={number}>
+			<div class="art">
+				<Instrument
+					bind:this={instruments[number - 1]}
+					{kind}
+					{number}
+					onring={() => (plays[number - 1] += 1)}
+				/>
+			</div>
+			{#key plays[number - 1]}
+				<figcaption
+					class={envelope(kind)}
+					class:sounding={plays[number - 1] > 0}
+				>
+					{number}
+				</figcaption>
+			{/key}
+		</figure>
+	{/each}
+</div>
 
 <style>
 	.instruments {
 		--fit: 1;
-		--slot: 0px;
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: calc(var(--slot) * var(--fit));
