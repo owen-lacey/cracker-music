@@ -1,3 +1,5 @@
+@import "computer-modern/cmu-serif.css";
+
 :root {
 	--ink: #4c4d61;
 	--focus-color: var(--ink);
@@ -193,7 +195,7 @@
 body {
 	margin: 0;
 	background: var(--surface);
-	font-family: system-ui, sans-serif;
+	font-family: "CMU Serif", serif;
 	line-height: 1.6;
 }
 

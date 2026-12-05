@@ -9,6 +9,15 @@
 </script>
 
 <main>
+	<header>
+		<h1>
+			A Quantitative Analysis of Workload Distribution in Christmas Cracker
+			Orchestras
+		</h1>
+		<p>Owen Lacey</p>
+		<p><time datetime="2026-12">December 2026</time></p>
+	</header>
+
 	<p>
 		My favourite type of christmas crackers are the ones you get little musical
 		instruments in. Along with the tissue paper party hat and horrendous joke,
@@ -40,8 +49,6 @@
 		talents) number to get is, and how you can split them equally to best
 		prevent any arguments until you bring out monopoly.
 	</p>
-
-	<h1>Working title</h1>
 
 	<p>
 		Back to Jingle Bells, let's play it again, but keeping track of how often
@@ -124,5 +131,21 @@
 		max-width: 40rem;
 		margin: 0 auto;
 		padding: 2rem 1rem;
+	}
+
+	/* Title, author and date, centred like LaTeX's \maketitle. */
+	header {
+		text-align: center;
+		margin-bottom: 2.5rem;
+	}
+
+	/* The card's title weight. */
+	h1 {
+		font-weight: 500;
+	}
+
+	header p {
+		margin: 0.5rem 0;
+		font-size: 1.125rem;
 	}
 </style>
