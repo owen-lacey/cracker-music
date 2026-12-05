@@ -2,6 +2,7 @@
 
 :root {
 	--ink: #4c4d61;
+	--editorial-color: #a42836;
 	--focus-color: var(--ink);
 	/* Each instrument's colour, low to high; mirrors the plastic base fill in its artwork (site/assets/instruments). */
 	--note-1: #f0223e;
@@ -15,6 +16,11 @@
 	--instrument-gap: 1.5rem;
 	--number-color: #707985;
 	--number-gap: 0.5rem;
+	/* A badge is a pale tint of its note behind the note darkened; clears 4.5:1 on every note (lowest: 4.74 on --note-3). */
+	--number-badge-tint: 20%;
+	--number-badge-ink: 55%;
+	--number-badge-padding: 0 0.3em;
+	--number-badge-radius: 0.3em;
 	--picker-margin: 2rem;
 	--surface: #ffffff;
 	--toggle-color: #707985;

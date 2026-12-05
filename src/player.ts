@@ -100,11 +100,22 @@ function createTakes(kind: InstrumentKind): Tone.Sampler[] {
 	);
 }
 
-/** Creates the instrument's take samplers on first use and waits for their recordings to load. */
-async function getTakes(kind: InstrumentKind): Promise<Tone.Sampler[]> {
-	await Tone.start();
+/** The instrument's take samplers, created on first use, which starts loading their recordings. */
+function takesFor(kind: InstrumentKind): Tone.Sampler[] {
 	const takes = samplers.get(kind) ?? createTakes(kind);
 	samplers.set(kind, takes);
+	return takes;
+}
+
+/** Starts loading every instrument's recordings, so the first note need not wait for them. */
+export function preload(): void {
+	for (const kind of INSTRUMENT_KINDS) takesFor(kind);
+}
+
+/** Starts audio and waits for the instrument's recordings to load. */
+async function getTakes(kind: InstrumentKind): Promise<Tone.Sampler[]> {
+	await Tone.start();
+	const takes = takesFor(kind);
 	await Tone.loaded();
 	return takes;
 }
